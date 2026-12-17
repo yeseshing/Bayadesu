@@ -10,9 +10,17 @@ import type {
 } from '../../services/shareSnapshotService'
 
 import { formatPeso } from '../../utils/currency'
+import {
+  formatRecordedAt,
+  sortPaymentHistory,
+  type PaymentHistorySort as SortOption
+} from '../../utils/paymentHistory'
+import PaymentHistorySort from '../../components/PaymentHistorySort'
 
 interface SharedSummaryPageProps {
   token: string
+  nightMode: boolean
+  onNightModeChange: (value: boolean) => void
 }
 
 interface MonthColumn {
@@ -160,13 +168,13 @@ function getStatus(
 function getStatusStyle(status: string): string {
   switch (status) {
     case 'Paid':
-      return 'bg-emerald-100 text-emerald-700'
+      return 'bg-emerald-50 text-emerald-700'
 
     case 'Partial':
-      return 'bg-amber-100 text-amber-700'
+      return 'bg-amber-50 text-amber-700'
 
     default:
-      return 'bg-red-100 text-red-700'
+      return 'bg-red-50 text-red-700'
   }
 }
 
@@ -230,13 +238,17 @@ function MonthlyCell({
 }
 
 export default function SharedSummaryPage({
-  token
+  token,
+  nightMode,
+  onNightModeChange
 }: SharedSummaryPageProps) {
   const [snapshot, setSnapshot] =
     useState<BayadesuShareSnapshot | null>(null)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [historySort, setHistorySort] =
+    useState<SortOption>('recorded-newest')
 
   useEffect(() => {
     let mounted = true
@@ -303,6 +315,10 @@ export default function SharedSummaryPage({
   }
 
   const monthColumns = buildMonthColumns(snapshot)
+  const sortedPayments = sortPaymentHistory(snapshot.payments, historySort)
+  const missingRecordedDates = snapshot.payments.some(
+    payment => formatRecordedAt(payment.createdAt) === 'Unavailable'
+  )
 
   const yearGroups = monthColumns.reduce<
     { year: number; count: number }[]
@@ -325,9 +341,21 @@ export default function SharedSummaryPage({
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-5">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Bayadesu
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              Bayadesu
+            </h1>
+            <button
+              type="button"
+              role="switch"
+              aria-label="Night Mode"
+              aria-checked={nightMode}
+              onClick={() => onNightModeChange(!nightMode)}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Night Mode: {nightMode ? 'On' : 'Off'}
+            </button>
+          </div>
 
           <p className="mt-1 text-sm text-slate-500">
             Shared Payable Summary
@@ -338,7 +366,7 @@ export default function SharedSummaryPage({
               {snapshot.person.name}
             </h2>
 
-            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
               Read-only
             </span>
           </div>
@@ -591,15 +619,30 @@ export default function SharedSummaryPage({
 
         {/* Payment history */}
         <section>
-          <h3 className="mb-4 text-lg font-bold text-slate-900">
-            Payment History
-          </h3>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-lg font-bold text-slate-900">
+              Payment History
+            </h3>
+            <PaymentHistorySort
+              value={historySort}
+              onChange={setHistorySort}
+              includeAgreement
+            />
+          </div>
+
+          {missingRecordedDates && (
+            <p className="mb-3 text-sm text-slate-500">
+              If recorded dates are unavailable, ask the owner to update the
+              shared summary from the device where the payments were recorded.
+            </p>
+          )}
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full min-w-[700px] text-sm">
+            <table className="w-full min-w-[850px] text-sm">
               <thead className="bg-slate-50 text-left text-slate-600">
                 <tr>
-                  <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3">Payment Date</th>
+                  <th className="px-4 py-3">Recorded</th>
                   <th className="px-4 py-3">Agreement</th>
                   <th className="px-4 py-3">Installment</th>
                   <th className="px-4 py-3 text-right">Amount</th>
@@ -609,13 +652,17 @@ export default function SharedSummaryPage({
               </thead>
 
               <tbody>
-                {snapshot.payments.map((payment, index) => (
+                {sortedPayments.map((payment, index) => (
                   <tr
                     key={`${payment.agreementName}-${payment.paymentDate}-${index}`}
                     className="border-t border-slate-100"
                   >
                     <td className="px-4 py-3">
                       {formatDate(payment.paymentDate)}
+                    </td>
+
+                    <td className="px-4 py-3">
+                      {formatRecordedAt(payment.createdAt)}
                     </td>
 
                     <td className="px-4 py-3">
@@ -651,7 +698,7 @@ export default function SharedSummaryPage({
                 {snapshot.payments.length === 0 && (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={7}
                       className="px-4 py-8 text-center text-slate-400"
                     >
                       No payment history available.

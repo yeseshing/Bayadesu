@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/BillMate.Api/BillMate.Api.csproj" />
-    <Project Path="src/BillMate.Application/BillMate.Application.csproj" />
-    <Project Path="src/BillMate.Domain/BillMate.Domain.csproj" />
-    <Project Path="src/BillMate.Infrastructure/BillMate.Infrastructure.csproj" />
-  </Folder>
-</Solution>

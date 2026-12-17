@@ -11,6 +11,12 @@ import {
   reverseBulkPayment
 } from '../../services/paymentService'
 import { formatPeso, pesoToCents } from '../../utils/currency'
+import {
+  formatRecordedAt,
+  sortPaymentHistory,
+  type PaymentHistorySort as SortOption
+} from '../../utils/paymentHistory'
+import PaymentHistorySort from '../../components/PaymentHistorySort'
 
 import type { Installment } from '../../types/installment'
 import type { Payable } from '../../types/payable'
@@ -137,6 +143,8 @@ export default function PaymentsPage() {
     useState<PaymentFilter>('All')
   const [activePersonFilter, setActivePersonFilter] =
     useState('All')
+  const [historySort, setHistorySort] =
+    useState<SortOption>('recorded-newest')
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1)
@@ -920,6 +928,10 @@ export default function PaymentsPage() {
         </div>
         </div>
 
+        <div className="mt-4">
+          <PaymentHistorySort value={historySort} onChange={setHistorySort} />
+        </div>
+
         {/* Pagination controls */}
         <div className="mt-4 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -1001,8 +1013,9 @@ export default function PaymentsPage() {
               const isFormOpen =
                 activeInstallmentId === row.installment.id
 
-              const sortedTransactions = [...row.transactions].sort(
-                (a, b) => b.paymentDate.localeCompare(a.paymentDate)
+              const sortedTransactions = sortPaymentHistory(
+                row.transactions,
+                historySort
               )
 
               return (
@@ -1240,7 +1253,11 @@ export default function PaymentsPage() {
                               <div className="flex items-center justify-between gap-3">
                                 <div>
                                   <p className="text-sm font-medium text-slate-800">
-                                    {formatDate(transaction.paymentDate)}
+                                    Payment date: {formatDate(transaction.paymentDate)}
+                                  </p>
+
+                                  <p className="mt-1 text-xs text-slate-500">
+                                    Recorded: {formatRecordedAt(transaction.createdAt)}
                                   </p>
 
                                   <p className="mt-1 text-xs text-slate-500">

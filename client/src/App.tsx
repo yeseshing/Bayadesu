@@ -213,7 +213,13 @@ function App() {
   }`
 
   if (shareToken) {
-    return <SharedSummaryPage token={shareToken} />
+    return (
+      <SharedSummaryPage
+        token={shareToken}
+        nightMode={nightMode}
+        onNightModeChange={setNightMode}
+      />
+    )
   }
 
   return (

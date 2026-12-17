@@ -2,6 +2,7 @@
 import { liveQuery } from 'dexie'
 
 import { db } from '../db/database'
+import { getSupabaseClient } from '../lib/supabase'
 import { buildShareSnapshot } from './shareSnapshotService'
 import {
   isShareOwnerSignedIn,
@@ -127,6 +128,17 @@ export function startAutoShareSync(): () => void {
     }
   }
 
+  let authSubscription: { unsubscribe: () => void } | undefined
+
+  try {
+    const { data } = getSupabaseClient().auth.onAuthStateChange(event => {
+      if (event === 'SIGNED_IN') scheduleSync()
+    })
+    authSubscription = data.subscription
+  } catch (error) {
+    console.error('Bayadesu: unable to monitor sharing sign-in.', error)
+  }
+
   // Observe changes to all data tables and sharing links.
   // Counting records is enough to make Dexie track table changes.
   const subscription = liveQuery(() =>
@@ -159,6 +171,7 @@ export function startAutoShareSync(): () => void {
     stopped = true
 
     subscription.unsubscribe()
+    authSubscription?.unsubscribe()
 
     window.removeEventListener('online', handleOnline)
     document.removeEventListener(

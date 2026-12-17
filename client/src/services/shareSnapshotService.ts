@@ -33,6 +33,7 @@ export interface SharedPayment {
   agreementName: string
   installmentNumber: number
   paymentDate: string
+  createdAt?: string
   amountPaidCents: number
   paymentMethod: PaymentTransaction['paymentMethod']
   referenceNumber?: string
@@ -230,6 +231,7 @@ export async function buildShareSnapshot(
       agreementName: installmentInfo?.agreementName ?? 'Unknown agreement',
       installmentNumber: installmentInfo?.installmentNumber ?? 0,
       paymentDate: transaction.paymentDate,
+      ...(transaction.createdAt && { createdAt: transaction.createdAt }),
       amountPaidCents: transaction.amountPaidCents,
       paymentMethod: transaction.paymentMethod,
       ...(transaction.referenceNumber && {
