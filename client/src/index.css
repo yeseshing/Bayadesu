@@ -1,0 +1,586 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+
+/* =========================================================
+   BILLMATE - GLOBAL NIGHT MODE
+   Black + Neon Green
+   ========================================================= */
+
+html.night-mode {
+  color-scheme: dark;
+  background: #050805;
+}
+
+html.night-mode body {
+  background: #050805 !important;
+  color: #e7f2e5 !important;
+}
+
+/* Main application background and surfaces */
+html.night-mode #root {
+  min-height: 100vh;
+  background: #050805;
+}
+
+html.night-mode .bg-white {
+  background-color: #0d140e !important;
+}
+
+html.night-mode .bg-slate-50 {
+  background-color: #080e09 !important;
+}
+
+html.night-mode .bg-slate-100 {
+  background-color: #111a13 !important;
+}
+
+html.night-mode .bg-slate-200 {
+  background-color: #1b291d !important;
+}
+
+html.night-mode .bg-slate-900 {
+  background-color: #b7ff35 !important;
+  color: #061006 !important;
+}
+
+/* Other neutral surfaces */
+html.night-mode .bg-slate-800 {
+  background-color: #172319 !important;
+}
+
+html.night-mode .bg-slate-700 {
+  background-color: #1d3021 !important;
+}
+
+html.night-mode .bg-slate-950 {
+  background-color: #030503 !important;
+}
+
+/* Primary neon-green actions */
+html.night-mode .bg-emerald-600,
+html.night-mode .bg-green-600 {
+  background-color: #b7ff35 !important;
+  color: #061006 !important;
+}
+
+html.night-mode .bg-emerald-700,
+html.night-mode .bg-green-700 {
+  background-color: #9ee62a !important;
+  color: #061006 !important;
+}
+
+/* Text colors - neutral palette */
+html.night-mode .text-slate-900 {
+  color: #edffe9 !important;
+}
+
+html.night-mode .text-slate-800 {
+  color: #dcefd8 !important;
+}
+
+html.night-mode .text-slate-700 {
+  color: #c6ddc2 !important;
+}
+
+html.night-mode .text-slate-600 {
+  color: #aec4a9 !important;
+}
+
+html.night-mode .text-slate-500 {
+  color: #91a88d !important;
+}
+
+html.night-mode .text-slate-400 {
+  color: #788f73 !important;
+}
+
+html.night-mode .text-slate-300 {
+  color: #657c60 !important;
+}
+
+/* Primary buttons must use dark text on neon backgrounds */
+html.night-mode .bg-slate-900.text-white,
+html.night-mode .bg-emerald-600.text-white,
+html.night-mode .bg-emerald-700.text-white,
+html.night-mode .bg-green-600.text-white {
+  color: #061006 !important;
+}
+
+/* Borders */
+html.night-mode .border-slate-100 {
+  border-color: #17241a !important;
+}
+
+html.night-mode .border-slate-200 {
+  border-color: #263a29 !important;
+}
+
+html.night-mode .border-slate-300 {
+  border-color: #3a503c !important;
+}
+
+html.night-mode .border-slate-700 {
+  border-color: #344936 !important;
+}
+
+/* Semantic status backgrounds */
+html.night-mode .bg-emerald-50,
+html.night-mode .bg-green-50 {
+  background-color: #122416 !important;
+}
+
+html.night-mode .bg-blue-50 {
+  background-color: #101e29 !important;
+}
+
+html.night-mode .bg-indigo-50 {
+  background-color: #19182b !important;
+}
+
+html.night-mode .bg-amber-50 {
+  background-color: #2b2110 !important;
+}
+
+html.night-mode .bg-orange-50 {
+  background-color: #2d1b0d !important;
+}
+
+html.night-mode .bg-red-50 {
+  background-color: #2b1212 !important;
+}
+
+/* Semantic status text */
+html.night-mode .text-emerald-600,
+html.night-mode .text-emerald-700,
+html.night-mode .text-green-600,
+html.night-mode .text-green-700 {
+  color: #b7ff35 !important;
+}
+
+html.night-mode .text-blue-600,
+html.night-mode .text-blue-700,
+html.night-mode .text-blue-800 {
+  color: #8dccff !important;
+}
+
+html.night-mode .text-indigo-600,
+html.night-mode .text-indigo-700 {
+  color: #b5a9ff !important;
+}
+
+html.night-mode .text-amber-600,
+html.night-mode .text-amber-700,
+html.night-mode .text-amber-800 {
+  color: #ffd36c !important;
+}
+
+html.night-mode .text-orange-600,
+html.night-mode .text-orange-700 {
+  color: #ffad66 !important;
+}
+
+html.night-mode .text-red-600,
+html.night-mode .text-red-700,
+html.night-mode .text-red-800 {
+  color: #ff8585 !important;
+}
+
+html.night-mode .text-lime-400 {
+  color: #b7ff35 !important;
+}
+
+/* Semantic borders */
+html.night-mode .border-red-200 {
+  border-color: #713535 !important;
+}
+
+html.night-mode .border-green-200,
+html.night-mode .border-emerald-200 {
+  border-color: #345c2a !important;
+}
+
+html.night-mode .border-blue-200 {
+  border-color: #294a64 !important;
+}
+
+html.night-mode .border-amber-200 {
+  border-color: #665020 !important;
+}
+
+html.night-mode .border-orange-200 {
+  border-color: #70401f !important;
+}
+
+/* Form controls */
+html.night-mode input,
+html.night-mode select,
+html.night-mode textarea {
+  color-scheme: dark;
+  background-color: #101a12 !important;
+  color: #e9ffe6 !important;
+  border-color: #344b37 !important;
+}
+
+html.night-mode input::placeholder,
+html.night-mode textarea::placeholder {
+  color: #71856e !important;
+  opacity: 1;
+}
+
+html.night-mode input:focus,
+html.night-mode select:focus,
+html.night-mode textarea:focus {
+  border-color: #b7ff35 !important;
+  outline-color: #b7ff35 !important;
+}
+
+/* Navigation and hover states */
+html.night-mode .hover\:bg-slate-50:hover {
+  background-color: #17231a !important;
+}
+
+html.night-mode .hover\:bg-slate-100:hover {
+  background-color: #1b2a1e !important;
+}
+
+html.night-mode .hover\:bg-slate-700:hover {
+  background-color: #91d928 !important;
+  color: #061006 !important;
+}
+
+html.night-mode .hover\:bg-slate-900:hover {
+  background-color: #a0e82e !important;
+  color: #061006 !important;
+}
+
+html.night-mode .hover\:bg-white:hover {
+  background-color: #17231a !important;
+}
+
+/* Table headers, rows, and sticky columns */
+html.night-mode table {
+  color: #e9ffe6;
+}
+
+html.night-mode th,
+html.night-mode td {
+  border-color: #263a29 !important;
+}
+
+html.night-mode summary {
+  color: #d9f4d4;
+}
+
+/* Cards and modal surfaces */
+html.night-mode .shadow-sm {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Disabled buttons */
+html.night-mode button:disabled {
+  opacity: 0.45;
+}
+
+/* Focus accessibility */
+html.night-mode button:focus-visible {
+  outline: 2px solid #b7ff35;
+  outline-offset: 3px;
+}
+
+/* Selection */
+html.night-mode ::selection {
+  background: #b7ff35;
+  color: #061006;
+}
+
+/* Scrollbars */
+html.night-mode ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html.night-mode ::-webkit-scrollbar-track {
+  background: #080e09;
+}
+
+html.night-mode ::-webkit-scrollbar-thumb {
+  background: #344b37;
+  border-radius: 10px;
+}
+
+html.night-mode ::-webkit-scrollbar-thumb:hover {
+  background: #b7ff35;
+}
+
+
+/* =========================================================
+   BILLMATE - CUSTOM NEON ACCENT COLORS
+   ========================================================= */
+
+html.night-mode {
+  --bm-neon: #b7ff35;
+  --bm-neon-hover: #9ee62a;
+  --bm-neon-foreground: #061006;
+}
+
+/* Neon Green */
+html.night-mode[data-neon-color="green"] {
+  --bm-neon: #b7ff35;
+  --bm-neon-hover: #9ee62a;
+  --bm-neon-foreground: #061006;
+}
+
+/* Electric Cyan */
+html.night-mode[data-neon-color="cyan"] {
+  --bm-neon: #22d3ee;
+  --bm-neon-hover: #06b6d4;
+  --bm-neon-foreground: #041316;
+}
+
+/* Neon Purple */
+html.night-mode[data-neon-color="purple"] {
+  --bm-neon: #c084fc;
+  --bm-neon-hover: #a855f7;
+  --bm-neon-foreground: #160922;
+}
+
+/* Hot Pink */
+html.night-mode[data-neon-color="pink"] {
+  --bm-neon: #f472b6;
+  --bm-neon-hover: #ec4899;
+  --bm-neon-foreground: #1c0712;
+}
+
+/* Cyber Orange */
+html.night-mode[data-neon-color="orange"] {
+  --bm-neon: #fb923c;
+  --bm-neon-hover: #f97316;
+  --bm-neon-foreground: #1c0d04;
+}
+
+
+/* Electric Blue */
+html.night-mode[data-neon-color="blue"] {
+  --bm-neon: #3b82f6;
+  --bm-neon-hover: #2563eb;
+  --bm-neon-foreground: #061126;
+}
+
+/* Neon Red */
+html.night-mode[data-neon-color="red"] {
+  --bm-neon: #ef4444;
+  --bm-neon-hover: #dc2626;
+  --bm-neon-foreground: #1c0505;
+}
+
+/* Laser Yellow */
+html.night-mode[data-neon-color="yellow"] {
+  --bm-neon: #facc15;
+  --bm-neon-hover: #eab308;
+  --bm-neon-foreground: #171000;
+}
+
+/* Acid Lime */
+html.night-mode[data-neon-color="lime"] {
+  --bm-neon: #84cc16;
+  --bm-neon-hover: #65a30d;
+  --bm-neon-foreground: #101700;
+}
+
+/* Neon Teal */
+html.night-mode[data-neon-color="teal"] {
+  --bm-neon: #14b8a6;
+  --bm-neon-hover: #0d9488;
+  --bm-neon-foreground: #031411;
+}
+
+/* Electric Indigo */
+html.night-mode[data-neon-color="indigo"] {
+  --bm-neon: #6366f1;
+  --bm-neon-hover: #4f46e5;
+  --bm-neon-foreground: #090923;
+}
+
+/* Neon Magenta */
+html.night-mode[data-neon-color="magenta"] {
+  --bm-neon: #e879f9;
+  --bm-neon-hover: #d946ef;
+  --bm-neon-foreground: #1a071c;
+}
+
+
+/* Apply selected accent to primary surfaces */
+html.night-mode .bg-slate-900 {
+  background-color: var(--bm-neon) !important;
+  color: var(--bm-neon-foreground) !important;
+}
+
+html.night-mode .bg-emerald-600,
+html.night-mode .bg-emerald-700,
+html.night-mode .bg-green-600,
+html.night-mode .bg-green-700 {
+  background-color: var(--bm-neon) !important;
+  color: var(--bm-neon-foreground) !important;
+}
+
+/* Selected accent text */
+html.night-mode .text-emerald-600,
+html.night-mode .text-emerald-700,
+html.night-mode .text-green-600,
+html.night-mode .text-green-700,
+html.night-mode .text-lime-400 {
+  color: var(--bm-neon) !important;
+}
+
+/* Neon hover effects */
+html.night-mode .hover\:bg-slate-700:hover,
+html.night-mode .hover\:bg-emerald-700:hover {
+  background-color: var(--bm-neon-hover) !important;
+  color: var(--bm-neon-foreground) !important;
+}
+
+/* Keyboard focus */
+html.night-mode button:focus-visible,
+html.night-mode input:focus-visible,
+html.night-mode select:focus-visible,
+html.night-mode textarea:focus-visible {
+  outline-color: var(--bm-neon) !important;
+}
+
+/* Text selection */
+html.night-mode ::selection {
+  background-color: var(--bm-neon);
+  color: var(--bm-neon-foreground);
+}
+
+/* Scrollbar */
+html.night-mode ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bm-neon);
+}
+
+
+/* =========================================
+   Bayadesu Icon Buttons
+========================================= */
+
+.bm-icon-button {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.bm-icon-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.bm-icon-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.bm-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Primary - follows selected neon theme */
+.bm-icon-button-primary {
+  background-color: var(--bm-neon, #0f172a);
+  color: var(--bm-neon-foreground, #ffffff);
+}
+
+.bm-icon-button-primary:hover:not(:disabled) {
+  background-color: var(--bm-neon-hover, #334155);
+}
+
+
+/* Export CSV - Green in light mode */
+.bm-icon-button-success {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.bm-icon-button-success:hover:not(:disabled) {
+  background-color: #047857;
+}
+
+/* Export CSV - Neon theme in dark mode */
+html.night-mode .bm-icon-button-success {
+  background-color: var(--bm-neon);
+  color: var(--bm-neon-foreground);
+}
+
+html.night-mode .bm-icon-button-success:hover:not(:disabled) {
+  background-color: var(--bm-neon-hover);
+}
+
+/* Neutral - Light mode */
+.bm-icon-button-neutral {
+  border-color: #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+}
+
+.bm-icon-button-neutral:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+/* Refresh - Neon theme in dark mode */
+html.night-mode .bm-icon-button-neutral {
+  border-color: var(--bm-neon);
+  background-color: transparent;
+  color: var(--bm-neon);
+}
+
+html.night-mode .bm-icon-button-neutral:hover:not(:disabled) {
+  background-color: var(--bm-neon);
+  color: var(--bm-neon-foreground);
+}
+
+
+/* Danger - Close */
+.bm-icon-button-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.bm-icon-button-danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* Dark mode neutral button */
+html.night-mode .bm-icon-button-neutral {
+  border-color: #334155;
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+html.night-mode .bm-icon-button-neutral:hover:not(:disabled) {
+  background-color: #334155;
+}

@@ -1,0 +1,28 @@
+
+# Node / React / Vite
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# .NET build outputs
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Logs and temporary files
+*.log
+*.cache
+.DS_Store
+Thumbs.db
